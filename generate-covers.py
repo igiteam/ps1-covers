@@ -369,6 +369,7 @@ def generate_html(games):
         if has_real_cover:
             with_covers += 1
 
+        # Show title overlay immediately when there is no real cover
         title_display = "none" if has_real_cover else "flex"
 
         html += f"""
@@ -382,13 +383,22 @@ def generate_html(games):
               title="{title}"
               data-serial="{serial}"
               data-fallback-src="{safe_placeholder}"
-              onload="this.nextElementSibling.style.display='none';"
+              onload="
+                this.classList.remove('error');
+                const fb = this.parentNode.querySelector('.fallback-title');
+                if (fb && this.src !== this.dataset.fallbackSrc) fb.style.display = 'none';
+              "
               onerror="
                 if (!this.dataset.fallbackApplied) {{
                   this.dataset.fallbackApplied = '1';
+                  this.classList.add('error');
                   if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {{
                     this.src = this.dataset.fallbackSrc;
                   }}
+                  const fb = this.parentNode.querySelector('.fallback-title');
+                  if (fb) fb.style.display = 'flex';
+                }} else {{
+                  this.classList.add('error');
                   const fb = this.parentNode.querySelector('.fallback-title');
                   if (fb) fb.style.display = 'flex';
                 }}
