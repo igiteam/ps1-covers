@@ -3,7 +3,7 @@
 PS1 Games Grid Generator
 Creates an Xemu-style grid website from your PS1 games JSON
 Shows title as text overlay when image fails to load
-Uses serial / code for cover filenames
+Uses serial / code for cover filenames. 
 """
 
 import json
